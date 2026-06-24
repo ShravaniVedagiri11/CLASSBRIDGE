@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ClassBridge - Learn Together. Grow Together.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-mode">
+
+  <!-- Premium Mobile Chassis Mockup -->
+  <div class="phone-chassis">
+    <!-- Camera/Sensor Notch -->
+    <div class="phone-notch"></div>
+    
+    <!-- OS Status Bar -->
+    <div class="phone-status-bar"></div>
+
+    <!-- Active Navigation Screen Area -->
+    <div class="app-container">
+
+      <!-- 1. WELCOME SCREEN -->
+      <div id="screen-welcome" class="screen active">
+        <div class="welcome-hero-wrap">
+          <img src="assets/hero-study.png" alt="Students studying" class="welcome-hero-img">
+        </div>
+        <div class="welcome-body">
+          <div class="app-branding">
+            <img src="assets/logo.png" alt="ClassBridge Logo" class="logo-header">
+            <p class="app-tagline">“Learn Together. Grow Together.”</p>
+          </div>
+          
+          <div class="welcome-carousel">
+            <div class="carousel-card" onclick="handleWelcomeCarouselClick('tutors')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <h4>Peer Tutoring</h4>
+              <p>1-on-1 expert student sessions</p>
+            </div>
+            <div class="carousel-card" onclick="handleWelcomeCarouselClick('groups')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1h13v16H6.5a2.5 2.5 0 0 0-2.5 2.5z"/></svg>
+              <h4>Study Groups</h4>
+              <p>Collaborate on difficult subjects</p>
+            </div>
+            <div class="carousel-card" onclick="handleWelcomeCarouselClick('profile')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <h4>Skill Exchange</h4>
+              <p>Trade learning and knowledge</p>
+            </div>
+            <div class="carousel-card" onclick="handleWelcomeCarouselClick('profile')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <h4>Language Swap</h4>
+              <p>Practice global tongues</p>
+            </div>
+          </div>
+
+          <div class="welcome-actions">
+            <button class="btn btn-primary" onclick="routeTo('screen-signup')">Create Free Account</button>
+            <button class="btn btn-outline" onclick="routeTo('screen-login')">Sign In</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LOGIN SCREEN -->
+      <div id="screen-login" class="screen">
+        <div class="auth-header">
+          <button class="btn-icon" onclick="routeTo('screen-welcome')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2>Welcome Back</h2>
+        </div>
+        <div class="scrollable-content">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <img src="assets/logo.png" alt="ClassBridge" style="height: 30px;">
+            <p style="font-size: 13px;">Connect with study peers today</p>
+          </div>
+
+          <!-- Role selector toggle for Login -->
+          <div class="role-selector" style="margin-bottom: 12px;">
+            <button type="button" class="role-btn active" id="login-role-student" onclick="toggleLoginRole('student', event)">Login as Student</button>
+            <button type="button" class="role-btn" id="login-role-tutor" onclick="toggleLoginRole('tutor', event)">Login as Tutor</button>
+          </div>
+
+          <form id="form-login" onsubmit="handleLogin(event)">
+            <div class="input-group">
+              <label class="input-label">University Email</label>
+              <input type="email" id="login-email" class="input-field" placeholder="you@university.edu" required>
+            </div>
+            
+            <div class="input-group">
+              <label class="input-label">Password</label>
+              <input type="password" id="login-password" class="input-field" placeholder="••••••••" required>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" id="login-remember" style="accent-color: var(--primary);"> Remember Me
+              </label>
+              <a href="#" onclick="triggerForgotPassword()" style="font-size: 13px; color: var(--primary); font-weight: 600; text-decoration: none;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 3. SIGN UP SCREEN -->
+      <div id="screen-signup" class="screen">
+        <div class="auth-header">
+          <button class="btn-icon" onclick="routeTo('screen-welcome')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2>Create Account</h2>
+        </div>
+        <div class="scrollable-content">
+          <!-- Role selector toggle -->
+          <div class="role-selector">
+            <button class="role-btn active" id="role-student" onclick="toggleAuthRole('student')">Join as Student</button>
+            <button class="role-btn" id="role-tutor" onclick="toggleAuthRole('tutor')">Join as Tutor</button>
+          </div>
+
+          <form id="form-signup" onsubmit="handleSignUp(event)">
+            <div class="input-group">
+              <label class="input-label">Full Name</label>
+              <input type="text" id="signup-name" class="input-field" placeholder="Alex Morgan" required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">College/University</label>
+              <input type="text" id="signup-university" class="input-field" placeholder="Stanford University" required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">University Email</label>
+              <input type="email" id="signup-email" class="input-field" placeholder="alex@stanford.edu" required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Password</label>
+              <input type="password" id="signup-password" class="input-field" placeholder="Min. 8 characters" required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Confirm Password</label>
+              <input type="password" id="signup-confirm-password" class="input-field" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Register</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 4. HOME DASHBOARD -->
+      <div id="screen-home" class="screen">
+        <div class="dash-header">
+          <div class="dash-greet">
+            <h3 id="dash-greeting-time">Good Morning,</h3>
+            <h2 id="dash-username">Guest User</h2>
+          </div>
+          <button class="btn-icon" onclick="toggleTheme()" id="btn-theme-nav" style="border-radius: 50%;">
+            <!-- Sun / Moon SVG -->
+            <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+        
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-field" id="home-search" placeholder="Search tutors, groups, or subjects..." oninput="handleHomeSearch(this.value)">
+        </div>
+
+        <div class="scrollable-content">
+          <!-- STUDENT DASHBOARD ELEMENTS -->
+          <!-- Calendar & Upcoming Sessions Container -->
+          <div class="card student-only" style="background: linear-gradient(135deg, hsl(221, 83%, 53%) 0%, hsl(199, 89%, 48%) 100%); color: #fff; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <span class="badge" style="background: rgba(255,255,255,0.2); color: #fff; font-weight: 700;">Active Sessions</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h4 style="font-size: 16px; margin-bottom: 4px; color: #fff;">Upcoming Peer Meeting</h4>
+            <p style="color: rgba(255,255,255,0.85); font-size: 13px;" id="home-upcoming-text">No study sessions booked yet.</p>
+            <div id="home-upcoming-timer" style="margin-top: 14px; font-size: 22px; font-weight: 800; display: flex; gap: 8px; align-items: baseline; display: none;">
+              00h 42m 15s <span style="font-size: 11px; font-weight: 500; opacity: 0.8;">starts soon</span>
+            </div>
+          </div>
+
+          <!-- Student: Browse Available Sessions -->
+          <div class="section-title-bar student-only">
+            <h3>Browse Teaching Sessions</h3>
+          </div>
+          <div id="student-browse-sessions-container" class="student-only" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+            <!-- Dynamic Available Sessions -->
+          </div>
+
+          <!-- Recommended Study Groups -->
+          <div class="section-title-bar student-only">
+            <h3>Recommended Groups</h3>
+            <a href="#" onclick="switchTab('tab-groups')">See All</a>
+          </div>
+          <div class="horizontal-scroll student-only" id="home-recommended-groups">
+            <!-- Dynamic Groups populated by JavaScript -->
+          </div>
+
+          <!-- Trending Topics -->
+          <div class="section-title-bar student-only">
+            <h3>Trending in College</h3>
+          </div>
+          <div class="student-only" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;" id="trending-pills">
+            <span class="skill-pill" onclick="openHashtagGroup('Data Structures')">#DataStructures</span>
+            <span class="skill-pill" onclick="openHashtagGroup('Machine Learning')">#MachineLearning</span>
+            <span class="skill-pill" onclick="openHashtagGroup('DBMS')">#DBMS</span>
+            <span class="skill-pill" onclick="openHashtagGroup('Aptitude')">#Aptitude</span>
+            <span class="skill-pill" onclick="openHashtagGroup('TOC')">#TheoryOfComputation</span>
+          </div>
+
+          <!-- TUTOR DASHBOARD ELEMENTS -->
+          <!-- 1. Create Session Card -->
+          <div class="card tutor-only" style="display: none; border: 1px solid var(--border-color); padding: 16px;">
+            <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 15px; color: var(--primary);">Create Teaching Session</h4>
+            <form id="form-create-session" onsubmit="handleCreateTutorSession(event)" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 8px;">
+                <div class="input-group" style="margin: 0; flex: 1;">
+                  <label class="input-label">Subject/Topic</label>
+                  <input type="text" id="tutor-session-subject" class="input-field" placeholder="e.g. CS201" required style="padding: 10px 14px; font-size: 13px;">
+                </div>
+                <div class="input-group" style="margin: 0; flex: 1;">
+                  <label class="input-label">Date (May 2026)</label>
+                  <input type="number" id="tutor-session-day" class="input-field" min="1" max="31" placeholder="e.g. 24" required style="padding: 10px 14px; font-size: 13px;">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px;">
+                <div class="input-group" style="margin: 0; flex: 1;">
+                  <label class="input-label">Time Slot</label>
+                  <input type="text" id="tutor-session-time" class="input-field" placeholder="e.g. 02:00 PM" required style="padding: 10px 14px; font-size: 13px;">
+                </div>
+                <div class="input-group" style="margin: 0; flex: 1;">
+                  <label class="input-label">Session Mode</label>
+                  <select id="tutor-session-mode" class="input-field" onchange="toggleTutorSessionModeFields()" style="padding: 10px 14px; font-size: 13px; background-image: none; appearance: none;">
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Conditional fields for Online -->
+              <div id="tutor-session-online-fields" class="input-group" style="margin: 0;">
+                <label class="input-label">Meeting URL</label>
+                <input type="url" id="tutor-session-link" class="input-field" placeholder="https://meet.google.com/abc-xyz" style="padding: 10px 14px; font-size: 13px;">
+              </div>
+
+              <!-- Conditional fields for Offline -->
+              <div id="tutor-session-offline-fields" style="display: none; flex-direction: column; gap: 10px;">
+                <div class="input-group" style="margin: 0;">
+                  <label class="input-label">Venue Name</label>
+                  <input type="text" id="tutor-session-venue-name" class="input-field" placeholder="Gates CS Library" style="padding: 10px 14px; font-size: 13px;">
+                </div>
+                <div class="input-group" style="margin: 0;">
+                  <label class="input-label">Venue Address</label>
+                  <input type="text" id="tutor-session-venue-address" class="input-field" placeholder="353 Jane Stanford Way, Stanford, CA" style="padding: 10px 14px; font-size: 13px;">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px; padding: 12px;">Create Session</button>
+            </form>
+          </div>
+
+          <!-- 2. Manage Sessions / Enrolled Students -->
+          <div class="section-title-bar tutor-only" style="display: none;">
+            <h3>My Sessions & Bookings</h3>
+          </div>
+          <div id="tutor-sessions-list" class="tutor-only" style="display: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+            <!-- Populate dynamically -->
+          </div>
+
+          <!-- 3. Manage Groups -->
+          <div class="section-title-bar tutor-only" style="display: none;">
+            <h3>Groups I Moderate</h3>
+          </div>
+          <div id="tutor-groups-list" class="tutor-only" style="display: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+            <!-- Populate dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. STUDY GROUPS VIEW -->
+      <div id="screen-groups" class="screen">
+        <div class="dash-header">
+          <h2>Study Groups</h2>
+          <button class="btn btn-primary" onclick="openCreateGroupModal()" style="padding: 8px 14px; font-size: 12px; border-radius: var(--radius-md);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create
+          </button>
+        </div>
+
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-field" id="group-search" placeholder="Search by subject, level or college..." oninput="handleGroupSearch(this.value)">
+        </div>
+
+        <div class="scrollable-content">
+          <!-- Filter options -->
+          <div style="display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; padding: 4px 0;" class="welcome-carousel">
+            <span class="skill-pill active" style="background: var(--primary); color: #fff;" onclick="filterGroups('all', this)">All Semesters</span>
+            <span class="skill-pill" onclick="filterGroups('Sem 3', this)">Semester 3</span>
+            <span class="skill-pill" onclick="filterGroups('Sem 5', this)">Semester 5</span>
+            <span class="skill-pill" onclick="filterGroups('Intermediate', this)">Intermediate</span>
+            <span class="skill-pill" onclick="filterGroups('Advanced', this)">Advanced</span>
+          </div>
+
+          <div id="groups-list-container" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Dynamically populated list of groups -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. TUTORS SECTION -->
+      <div id="screen-tutors" class="screen">
+        <div class="dash-header">
+          <h2>Find a Peer Tutor</h2>
+        </div>
+
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-field" id="tutor-search" placeholder="Search by subject, name, language..." oninput="handleTutorSearch(this.value)">
+        </div>
+
+        <div class="scrollable-content">
+          <div class="tutors-grid" id="tutors-grid-container">
+            <!-- Dynamically populated list of peer tutors -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. CHAT & COLLABORATION HUBS -->
+      <div id="screen-chat" class="screen">
+        <div class="dash-header">
+          <h2>Study Chats</h2>
+        </div>
+        <div class="scrollable-content">
+          <div class="chat-hub-list" id="chat-hub-list-container">
+            <!-- List of active study channels & DM's -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 7A. ACTIVE CHAT ROOM SCREEN -->
+      <div id="screen-chat-room" class="screen" style="background: var(--bg-app);">
+        <div class="chat-room-header">
+          <div class="chat-room-title">
+            <span class="chat-room-back" onclick="exitChatRoom()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </span>
+            <div>
+              <h4 id="chat-room-name" style="font-size: 15px;">Active Channel</h4>
+              <p id="chat-room-sub" style="font-size: 11px; color: var(--text-muted);">3 Active Members</p>
+            </div>
+          </div>
+          <!-- Join Video Room CTA -->
+          <button class="btn-icon" onclick="startVideoCall()" style="border-radius: 50%; color: var(--primary); border-color: var(--primary-light);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+        </div>
+
+        <!-- Chat Stream -->
+        <div class="chat-room-messages" id="chat-room-messages-container">
+          <!-- Dynamic bubble messages -->
+        </div>
+
+        <!-- File Upload Progress Overlay inside chat footer -->
+        <div class="scrollable-content" style="display: none; padding: 0 16px; margin: 0; flex: 0; background: transparent;" id="chat-upload-indicator">
+          <div class="upload-progress-box">
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span id="chat-upload-filename">assignment_review.pdf</span>
+              <span id="chat-upload-percent">34%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="chat-upload-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attachment Input Box -->
+        <input type="file" id="chat-file-input" style="display: none;" onchange="handleFileUpload(event)">
+
+        <!-- Message Field Footer -->
+        <div class="chat-room-input-bar">
+          <div class="chat-input-wrapper">
+            <input type="text" class="chat-input-field" id="chat-input-message" placeholder="Type a study message..." onkeydown="if(event.key === 'Enter') sendChatMessage()">
+            <span class="chat-attachment-btn" onclick="triggerFileUpload()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </span>
+          </div>
+          <button class="chat-send-btn" onclick="sendChatMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform: rotate(45deg);"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8. PROFILE SCREEN -->
+      <div id="screen-profile" class="screen">
+        <div class="dash-header">
+          <h2>My Profile</h2>
+          <!-- Switch to Admin Button if user is admin, or can toggled dynamically -->
+          <button class="btn btn-outline" onclick="routeTo('screen-admin')" id="btn-admin-panel" style="padding: 6px 12px; font-size: 11px; display: none;">
+            Admin Panel
+          </button>
+        </div>
+        <div class="scrollable-content">
+          <!-- Profile Card -->
+          <div class="card profile-card" style="text-align: center;">
+            <div id="profile-photo-container" class="profile-photo-wrapper" style="position: relative; width: 100px; height: 100px; margin: 0 auto 12px auto; cursor: pointer; display: flex; justify-content: center; align-items: center;" onclick="triggerProfilePhotoUpload()">
+              <img src="" alt="Avatar" class="profile-avatar-large" id="profile-img" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; display: none; border: 3px solid var(--primary);">
+              <div id="profile-img-edit-badge" style="position: absolute; bottom: 0; right: 0; background: var(--primary); width: 26px; height: 26px; border-radius: 50%; display: none; align-items: center; justify-content: center; border: 2px solid var(--bg-card); color: white; font-size: 11px; box-shadow: var(--shadow-sm);">
+                📷
+              </div>
+              <div id="profile-img-placeholder" style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-input); border: 2.5px dashed var(--border-color-focus); display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-muted); font-size: 11px; font-weight: 700; transition: var(--transition-smooth);">
+                <span style="font-size: 20px; margin-bottom: 2px;">📷</span>
+                <span>Add Photo</span>
+              </div>
+            </div>
+            <input type="file" id="profile-file-input" style="display: none;" accept="image/*" onchange="handleProfilePhotoUpload(event)">
+            
+            <h3 id="profile-name">Alex Morgan</h3>
+            <p id="profile-role-university" style="margin-bottom: 8px;">Student • Stanford University</p>
+            <span class="badge badge-primary" id="profile-badge-role">Student</span>
+            
+            <div class="stats-grid">
+              <div class="stat-item">
+                <h4 id="profile-stat-groups">5</h4>
+                <p>Groups</p>
+              </div>
+              <div class="stat-item" style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">
+                <h4 id="profile-stat-sessions">12</h4>
+                <p>Sessions</p>
+              </div>
+              <div class="stat-item">
+                <h4 id="profile-stat-points">120</h4>
+                <p>XP Points</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Progress -->
+          <div class="section-title-bar">
+            <h3>Weekly Learning Goal</h3>
+          </div>
+          <div class="card" style="display: flex; align-items: center; gap: 16px;">
+            <div style="position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+              <!-- Circle Progress Visualizer -->
+              <svg width="60" height="60" style="transform: rotate(-90deg);">
+                <circle cx="30" cy="30" r="24" stroke="var(--bg-input)" stroke-width="6" fill="transparent"/>
+                <circle cx="30" cy="30" r="24" stroke="var(--primary)" stroke-width="6" fill="transparent" stroke-linecap="round" stroke-dasharray="150" stroke-dashoffset="45"/>
+              </svg>
+              <span style="position: absolute; font-size: 12px; font-weight: 700;">70%</span>
+            </div>
+            <div>
+              <h4 style="font-size: 14px;">Hours Studied Together</h4>
+              <p style="font-size: 12px;">7 of 10 target hours accomplished</p>
+            </div>
+          </div>
+
+          <!-- Academic Skills -->
+          <div class="section-title-bar">
+            <h3>My Skills & Focus</h3>
+          </div>
+          <div class="skills-container" id="profile-skills-container">
+            <!-- Dynamic skills pills. Click to remove, input to add -->
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px;">
+            <input type="text" id="new-skill-input" class="input-field" placeholder="Add Skill (e.g. Java, Python)..." style="padding: 10px 14px; font-size: 13px;" onkeydown="if(event.key === 'Enter') addProfileSkill()">
+            <button class="btn btn-primary" onclick="addProfileSkill()" style="padding: 10px 16px;">+</button>
+          </div>
+
+          <!-- Achievement Badges -->
+          <div class="section-title-bar">
+            <h3>Achievements</h3>
+          </div>
+          <div class="badge-showcase">
+            <div class="badge-item">
+              <span>🧙‍♂️</span>
+              <h5>Code Wizard</h5>
+              <p style="font-size: 9px; color: var(--text-muted); margin-top: 4px;">Join CS groups</p>
+            </div>
+            <div class="badge-item">
+              <span>🐝</span>
+              <h5>Helper Bee</h5>
+              <p style="font-size: 9px; color: var(--text-muted); margin-top: 4px;">Tutored a Peer</p>
+            </div>
+            <div class="badge-item">
+              <span>🌅</span>
+              <h5>Early Bird</h5>
+              <p style="font-size: 9px; color: var(--text-muted); margin-top: 4px;">6AM study time</p>
+            </div>
+          </div>
+
+          <!-- Account Actions -->
+          <div style="margin-top: 24px;">
+            <button class="btn btn-outline" style="width: 100%; color: var(--status-danger); border-color: var(--border-color);" onclick="handleLogout()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. ADMIN PANEL SCREEN -->
+      <div id="screen-admin" class="screen">
+        <div class="auth-header">
+          <button class="btn-icon" onclick="routeTo('screen-profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2>ClassBridge Admin</h2>
+        </div>
+        <div class="scrollable-content">
+          <!-- Quick stats summary -->
+          <div class="admin-stat-row">
+            <div class="admin-mini-card">
+              <h4 id="admin-stat-users">24</h4>
+              <p style="font-size: 11px; font-weight: 600; color: var(--text-muted);">TOTAL PEERS</p>
+            </div>
+            <div class="admin-mini-card">
+              <h4 id="admin-stat-flagged">2</h4>
+              <p style="font-size: 11px; font-weight: 600; color: var(--text-muted);">FLAGGED ITEMS</p>
+            </div>
+          </div>
+
+          <!-- Pending Tutor Applications -->
+          <div class="section-title-bar">
+            <h3>Approve Tutors</h3>
+          </div>
+          <div id="admin-tutor-applications-container">
+            <!-- Dynamic pending tutor cards -->
+          </div>
+
+          <!-- Monitor Spam Groups / Reported Content -->
+          <div class="section-title-bar">
+            <h3>Reported Spam Groups</h3>
+          </div>
+          <div id="admin-spam-groups-container">
+            <!-- Dynamic spam reported card list -->
+          </div>
+
+          <!-- Manage Users -->
+          <div class="section-title-bar">
+            <h3>Moderated Peers</h3>
+          </div>
+          <div id="admin-peers-moderation-container">
+            <!-- Dynamic listing of registered users -->
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING Pill Bottom Navigation Bar (Hidden on Landing/Auth Screens) -->
+      <nav class="nav-tab-bar" id="app-nav-bar" style="display: none;">
+        <a class="nav-tab-item active" id="tab-home" onclick="switchTab('tab-home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+        <a class="nav-tab-item" id="tab-groups" onclick="switchTab('tab-groups')">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Groups
+        </a>
+        <a class="nav-tab-item" id="tab-tutors" onclick="switchTab('tab-tutors')">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1h13v16H6.5a2.5 2.5 0 0 0-2.5 2.5z"/></svg>
+          Tutors
+        </a>
+        <a class="nav-tab-item" id="tab-chat" onclick="switchTab('tab-chat')">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chat
+        </a>
+        <a class="nav-tab-item" id="tab-profile" onclick="switchTab('tab-profile')">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+
+      <!-- SIMULATED WEBRTC VIDEO STUDY SESSION OVERLAY -->
+      <div class="video-overlay" id="video-session-overlay">
+        <div class="chat-room-header" style="background: rgba(15, 23, 42, 0.9); border-color: rgba(255,255,255,0.1); color: #fff;">
+          <div class="chat-room-title">
+            <h4 id="video-session-title" style="color: #fff;">CS201 study call</h4>
+            <span class="badge badge-success" style="font-size: 9px;">Live Call</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);" id="video-session-timer">00:00</span>
+            <button class="btn-icon" id="btn-close-video" onclick="endVideoCall()" style="color: #fff; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: transparent; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer;">×</button>
+          </div>
+        </div>
+
+        <!-- WebRTC Video Layout Grid -->
+        <div class="video-grid">
+          <!-- Participant 1 (Other student / Tutor) -->
+          <div class="video-card">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80" class="video-feed" id="video-remote-feed">
+            <div class="video-card-name" id="video-remote-name">Peer Student</div>
+          </div>
+          <!-- Participant 2 (Self student) -->
+          <div class="video-card">
+            <!-- Self video avatar mockup / camera capture placeholder -->
+            <video id="video-self-feed" class="video-feed" autoplay playsinline muted style="display: none; width: 100%; height: 100%; object-fit: contain; background: #020617;"></video>
+            <div class="video-avatar" id="video-self-avatar">ME</div>
+            <div class="video-card-name">Me (Alex)</div>
+          </div>
+        </div>
+
+        <!-- Control Tray -->
+        <div class="video-controls">
+          <!-- Mute Button Toggle -->
+          <button class="video-btn" id="btn-video-mic" onclick="toggleVideoMic()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </button>
+          <!-- Camera Toggle -->
+          <button class="video-btn" id="btn-video-cam" onclick="toggleVideoCam()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+          <!-- Share Screen Toggle -->
+          <button class="video-btn" onclick="triggerMockScreenShare()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+          <!-- End Call Button -->
+          <button class="video-btn video-btn-danger" onclick="endVideoCall()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.68 22.31A2.15 2.15 0 0 1 7.23 22L1.57 16.36a2.16 2.16 0 0 1 .3-3.05l5.65-5.65a2.15 2.15 0 0 1 3.05 0l5.65 5.65a2.16 2.16 0 0 1-.3 3.05zm4.84-9.06l-4.24-4.24m0 4.24l4.24-4.24"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Bottom Indicator Bar (Apple/Android Chassis Home Bar) -->
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- Dynamic Bottom Sheet / Overlay Drawers -->
+  
+  <!-- Overlay Backdrop -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeAllDrawers()"></div>
+
+  <!-- STUDY GROUP DETAILS DRAWER -->
+  <div class="bottom-drawer" id="drawer-group-detail">
+    <div class="drawer-bar"></div>
+    <div class="drawer-header">
+      <h3 id="group-detail-title">Data Structures Study Hub</h3>
+      <button class="btn-icon" onclick="closeAllDrawers()" style="width: 32px; height: 32px; border-radius: 50%;">×</button>
+    </div>
+    <div style="margin-bottom: 20px;">
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <span class="badge badge-primary" id="group-detail-subject">CS201</span>
+        <span class="badge badge-success" id="group-detail-semester">Sem 3</span>
+        <span class="badge" style="background: var(--bg-input); color: var(--text-main);" id="group-detail-level">Intermediate</span>
+      </div>
+      <p id="group-detail-desc" style="margin-bottom: 14px;">Study session covering graphs, AVL trees, hash-maps and complex tree manipulation.</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted);">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 8px 0;">
+          <strong>University:</strong>
+          <span id="group-detail-college">Stanford University</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 8px 0;">
+          <strong>Weekly Schedule:</strong>
+          <span id="group-detail-schedule">Tuesday & Thursday, 4:00 PM</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 8px 0;">
+          <strong>Active Members:</strong>
+          <span id="group-detail-members">8 Peers</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-join-group" style="width: 100%;">Join Study Group</button>
+    <div id="group-detail-discussions" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 16px;"></div>
+  </div>
+
+  <!-- TUTOR SESSION BOOKING DRAWER -->
+  <div class="bottom-drawer" id="drawer-tutor-booking">
+    <div class="drawer-bar"></div>
+    <div class="drawer-header">
+      <h3 id="booking-drawer-title">Book Session</h3>
+      <button class="btn-icon" onclick="closeAllDrawers()" style="width: 32px; height: 32px; border-radius: 50%;">×</button>
+    </div>
+    <div style="margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <img src="" id="booking-tutor-img" class="tutor-avatar" style="width: 44px; height: 44px; border-radius: 50%;">
+        <div>
+          <h4 id="booking-tutor-name" style="font-size: 14px;">Tutor Name</h4>
+          <p id="booking-tutor-focus" style="font-size: 11px;">Expertise fields</p>
+        </div>
+      </div>
+      
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Select Study Date (May 2026)</p>
+      
+      <!-- Calendar Viewport -->
+      <div class="calendar-grid">
+        <div class="calendar-day-header">M</div>
+        <div class="calendar-day-header">T</div>
+        <div class="calendar-day-header">W</div>
+        <div class="calendar-day-header">T</div>
+        <div class="calendar-day-header">F</div>
+        <div class="calendar-day-header">S</div>
+        <div class="calendar-day-header">S</div>
+        
+        <!-- Day grids, dynamically selected -->
+        <div class="calendar-day empty"></div>
+        <div class="calendar-day empty"></div>
+        <div class="calendar-day empty"></div>
+        <div class="calendar-day empty"></div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 22)">22</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 23)">23</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 24)">24</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 25)">25</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 26)">26</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 27)">27</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 28)">28</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 29)">29</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 30)">30</div>
+        <div class="calendar-day" onclick="selectCalendarDay(this, 31)">31</div>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; margin-top: 10px;">Select Available Time Slot</p>
+      
+      <div class="time-slots" id="booking-time-slots">
+        <div class="time-slot" onclick="selectTimeSlot(this, '10:00 AM')">10:00 AM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this, '02:00 PM')">02:00 PM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this, '04:30 PM')">04:30 PM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this, '06:00 PM')">06:00 PM</div>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; margin-top: 10px;">Session Mode</p>
+      <select id="booking-session-mode" class="input-field" style="margin-bottom: 10px; padding: 10px; font-size: 13px; background-image: none; appearance: none;">
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="confirmTutorBooking()" style="width: 100%;">Confirm Study Booking</button>
+  </div>
+
+  <!-- ADD STUDY GROUP MODAL DRAWER -->
+  <div class="bottom-drawer" id="drawer-create-group">
+    <div class="drawer-bar"></div>
+    <div class="drawer-header">
+      <h3>Create Study Group</h3>
+      <button class="btn-icon" onclick="closeAllDrawers()" style="width: 32px; height: 32px; border-radius: 50%;">×</button>
+    </div>
+    <form id="form-create-group" onsubmit="handleCreateGroup(event)" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="input-group" style="margin: 0;">
+        <label class="input-label">Group Name</label>
+        <input type="text" id="new-group-name" class="input-field" placeholder="Algorithms Analysis Club" required>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <div class="input-group" style="margin: 0; flex: 1;">
+          <label class="input-label">Subject</label>
+          <input type="text" id="new-group-subject" class="input-field" placeholder="CS302" required>
+        </div>
+        <div class="input-group" style="margin: 0; flex: 1;">
+          <label class="input-label">Semester</label>
+          <input type="text" id="new-group-semester" class="input-field" placeholder="Sem 5" required>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <div class="input-group" style="margin: 0; flex: 1;">
+          <label class="input-label">Skill Level</label>
+          <select id="new-group-level" class="input-field" style="background-image: none; appearance: none;">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="All Levels">All Levels</option>
+          </select>
+        </div>
+        <div class="input-group" style="margin: 0; flex: 1;">
+          <label class="input-label">Schedule</label>
+          <input type="text" id="new-group-schedule" class="input-field" placeholder="Mon & Wed, 3 PM" required>
+        </div>
+      </div>
+      <div class="input-group" style="margin: 0;">
+        <label class="input-label">Short Description</label>
+        <input type="text" id="new-group-desc" class="input-field" placeholder="A group focused on coding up graphs..." required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Launch Study Group</button>
+    </form>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
